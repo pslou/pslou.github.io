@@ -1,4 +1,4 @@
-% Main research CV. Website PDF: assets/CV-PSL-2026-10-15.pdf.
+% Main research CV. Website PDF: assets/CV-PSL-2026-12-18.pdf.
 % Build from the repository root: latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=/private/tmp/pslou-cv-main cv/paul_cv.tex
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
@@ -25,7 +25,7 @@
 \setlength{\parskip}{0pt}
 \raggedbottom
 \titleformat{\section}{\fontsize{11.5}{14}\selectfont\scshape\bfseries\color{Accent}\lsstyle}{}{0pt}{}[\vspace{3pt}{\color{Rule}\titlerule[0.4pt]}]
-\titlespacing*{\section}{0pt}{12pt}{7pt}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyfoot[L]{\footnotesize\color{Secondary} Paul S. Lou}
@@ -43,21 +43,23 @@
   \textbf{#1}\hfill{\small\itshape\color{Secondary}#3}\par
   {\small\color{Secondary} #2 #4\par}\vspace{6pt}}
 \newlist{papers}{description}{1}
-\setlist[papers]{font=\normalfont\small\color{Secondary},leftmargin=22pt,labelwidth=18pt,labelsep=4pt,itemsep=5pt,parsep=0pt,topsep=2pt,partopsep=0pt,style=multiline}
-\newcommand{\journalpaperlabel}[2]{\parbox[t]{\labelwidth}{\raggedright#1\\\textcolor{Journal}{#2}}}
-% Index, title, link, authors, venue/status, optional note.
+\setlist[papers]{font=\normalfont\small\color{Secondary},leftmargin=22pt,labelwidth=18pt,labelsep=4pt,itemsep=3pt,parsep=0pt,topsep=2pt,partopsep=0pt,style=multiline}
+% Place journal labels in the paper-label column on the journal note's baseline.
+\newcommand{\journalnote}[2]{\leavevmode\llap{\makebox[22pt][l]{\normalfont\small\textcolor{Journal}{#1}}}#2}
+% Index, title, link (empty for nonpublic manuscripts), authors, venue/status, optional note.
 \newcommand{\paper}[6]{%
   \item[#1] \begin{minipage}[t]{\linewidth}\raggedright
-  {\bfseries\href{#3}{#2}}\par
+  {\bfseries\if\relax\detokenize{#3}\relax #2\else\href{#3}{#2}\fi}\par
   {\fontsize{10}{12}\selectfont #4\par}
   {\fontsize{10}{12}\selectfont
-    {\itshape\color{Secondary}#5}\enspace\textcolor{Rule}{\textbar}\enspace\url{#3}\par
+    {\itshape\color{Secondary}#5}%
+    \if\relax\detokenize{#3}\relax\else\enspace\textcolor{Rule}{\textbar}\enspace\url{#3}\fi\par
     \if\relax\detokenize{#6}\relax\else {\color{Secondary}#6\par}\fi}
   \end{minipage}}
 \newcommand{\talk}[2]{%
   \item \begin{minipage}[t]{\linewidth}\raggedright
-    #1\par
-    {\fontsize{10}{12}\selectfont\color{Secondary}\setlength{\leftskip}{9pt}#2\par}
+    {\fontsize{10}{12}\selectfont #1\par}
+    {\fontsize{9.5}{11}\selectfont\color{Secondary}\setlength{\leftskip}{9pt}#2\par}
   \end{minipage}}
 \newcommand{\category}[2]{\textit{#1}\enspace #2\par}
 \newlist{details}{description}{1}
@@ -102,24 +104,29 @@ B.S. in Economics, concentration in Statistics. The Wharton School.\par
 {\small\color{Secondary}*All authors listed by alphabetical order, as is usual in cryptographic research.}\par
 \titlespacing*{\section}{0pt}{6pt}{7pt}
 \section{In Submission*}
-\titlespacing*{\section}{0pt}{12pt}{7pt}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
 \begin{papers}
 \paper{S3}{Worst-Case Hardness for Succinct and Decomposed Learning with Errors}
   {https://eprint.iacr.org/2026/2443}
   {Damiano Abram, Gal Arnon, Valerio Cini, \me, Giulio Malavolta, Lawrence Roy.}
   {2026}{\textit{Subsumes \href{https://eprint.iacr.org/2026/1829}{Decomposed LWE is Equivalent to Succinct LWE}.}}
-\paper{S2}{Limitations on Autoregressive Token Generation via Sequential Sampling}
-  {https://arxiv.org/abs/2610.14615}
-  {Gal Arnon, Andrej Bogdanov, \me, Giulio Malavolta, Alon Rosen, Lorenzo Taschin.}
-  {2026}{}
-\paper{S1}{Post-Quantum PKE and More from a Noisy Unstructured Linear Algebraic Assumption: Beyond LWE and LPN}
+\paper{S2}{Post-Quantum PKE and More from a Noisy Unstructured Linear Algebraic Assumption: Beyond LWE and LPN}
   {https://eprint.iacr.org/2026/2113}
   {Riddhi Ghosal, \me, Amit Sahai.}
   {2026}{}
+\paper{S1}{Leveraging Sparsity to Accelerate Lattice-based PKE}
+  {}
+  {Aayush Jain, \me, Andrea Miele, Sagnik Saha, Nuozhou Sun.}
+  {2026. Under submission.}{}
 \end{papers}
 
+\Needspace{6\baselineskip}
 \section{Publications*}
 \begin{papers}
+\paper{P13}{Limitations on Autoregressive Token Generation via Sequential Sampling}
+  {https://arxiv.org/abs/2610.14615}
+  {Gal Arnon, Andrej Bogdanov, \me, Giulio Malavolta, Alon Rosen, Lorenzo Taschin.}
+  {ICLR 2027\corerank{2273}{A*}}{}
 \paper{P12}{Expanders Meet Reed--Muller: Easy Instances of Noisy $k$-XOR}
   {https://arxiv.org/abs/2604.04188}
   {Jaros{\l}aw B{\l}asiok, \me, Alon Rosen, Madhu Sudan.}
@@ -156,14 +163,14 @@ B.S. in Economics, concentration in Statistics. The Wharton School.\par
   {https://eprint.iacr.org/2022/370}
   {Riddhi Ghosal, \me, Amit Sahai.}
   {Asiacrypt 2022\corerank{1243}{A}}{}
-\paper{\journalpaperlabel{P3}{J2}}{Beyond the Csisz{\'a}r-Korner Bound: Best-Possible Wiretap Coding via Obfuscation}
+\paper{P3}{Beyond the Csisz{\'a}r-Korner Bound: Best-Possible Wiretap Coding via Obfuscation}
   {https://eprint.iacr.org/2022/343}
   {Yuval Ishai, Alexis Korb, \me, Amit Sahai.}
-  {Crypto 2022\corerank{94}{A*}}{ Invited and accepted submission to \textcolor{Journal}{\textit{Journal of Cryptology}}.}
-\paper{\journalpaperlabel{P2}{J1}}{Relinearization Attack on LPN over Large Fields}
+  {Crypto 2022\corerank{94}{A*}}{\journalnote{J2}{Invited and accepted submission to \textcolor{Journal}{\textit{Journal of Cryptology}}.}}
+\paper{P2}{Relinearization Attack on LPN over Large Fields}
   {https://doi.org/10.1093/comjnl/bxad070}
   {\me, Amit Sahai, Varun Sivashankar.}
-  {CFAIL 2022\corenotlisted}{ Crypto-affiliated workshop. Invited and accepted submission to a special edition of \textcolor{Journal}{\textit{The Computer Journal}}.}
+  {CFAIL 2022\corenotlisted}{\journalnote{J1}{Crypto-affiliated workshop. Invited and accepted submission to a special edition of \textcolor{Journal}{\textit{The Computer Journal}}.}}
 \paper{P1}{Post-quantum RSA}
   {https://eprint.iacr.org/2017/351}
   {Daniel J. Bernstein, Nadia Heninger, \me, Luke Valenta.}
@@ -182,8 +189,9 @@ B.S. in Economics, concentration in Statistics. The Wharton School.\par
   {2020}{}
 \end{papers}
 
+\Needspace{4\baselineskip}
 \section{Talks}
-\begin{itemize}[label=\textperiodcentered,leftmargin=10pt,labelsep=4pt,itemsep=2.5pt,topsep=1pt,parsep=0pt,partopsep=0pt]
+\begin{itemize}[label=\textperiodcentered,leftmargin=10pt,labelsep=4pt,itemsep=1.5pt,topsep=1pt,parsep=0pt,partopsep=0pt]
 \talk{Limitations on Autoregressive Token Generation via Sequential Sampling}{Bocconi, Oct. 2026}
 \talk{Quantum Advantage via Solving Multivariate Polynomials}{University of Texas, Austin, Dec. 2025}
 \talk{Fully Anonymous Secret Sharing}{Crypto 2025\\Stanford, Sep. 2025}
@@ -200,7 +208,7 @@ B.S. in Economics, concentration in Statistics. The Wharton School.\par
 \section{Academic Service}
 \category{Program committee (PC) member for}{Crypto 2027, Asiacrypt 2026, CCS 2026, Oakland 2023 Posters Program.}
 \category{Reviewer for}{\textit{Journal of Cryptology} and \textit{Designs, Codes and Cryptography}.}
-\category{External reviewer for}{Crypto ('22, '25, '26), Eurocrypt ('24, '25, '26), STOC ('24, '25, '26), FOCS ('26), TCC ('23, '24, '25), IEEE S\&P ('24), Asiacrypt ('24), ITCS ('27), ICLR ('27).}
+\category{External reviewer for}{Crypto ('22, '25, '26), Eurocrypt ('24, '25, '26), STOC ('24, '25, '26), FOCS ('26), TCC ('23, '24, '25), IEEE S\&P ('24), Asiacrypt ('24), ITCS ('27), ICLR ('27), STACS ('27).}
 
 \section{Teaching}
 \textbf{Instructor}\par
@@ -234,5 +242,37 @@ Varun Sivashankar (UCLA Undergraduate) $\rightarrow$ Princeton Ph.D. in Applied 
 \item[Email] \href{mailto:paul.lou@unibocconi.it}{paul.lou@unibocconi.it}
 \item[Misc. Interests] Skiing\enspace\textperiodcentered\enspace Swimming\enspace\textperiodcentered\enspace Hot Chocolate
 \end{details}
+
+\newpage
+\section{References}
+\textbf{\href{https://samueli.ucla.edu/people/amit-sahai/}{Amit Sahai}}\par
+{\small\color{Secondary}
+Professor, Department of Computer Science\par
+University of California, Los Angeles\par}
+{\small\href{mailto:sahai@cs.ucla.edu}{sahai@cs.ucla.edu}}\par\vspace{10pt}
+
+\textbf{\href{https://www.unibocconi.it/en/faculty/alon-rosen}{Alon Rosen}}\par
+{\small\color{Secondary}
+Professor, Department of Computing Sciences\par
+Bocconi University\par}
+{\small\href{mailto:alon.rosen@unibocconi.it}{alon.rosen@unibocconi.it}}\par\vspace{10pt}
+
+\textbf{\href{https://csd.cmu.edu/people/faculty/aayush-jain}{Aayush Jain}}\par
+{\small\color{Secondary}
+Assistant Professor, Computer Science Department\par
+Carnegie Mellon University\par}
+{\small\href{mailto:aayushja@andrew.cmu.edu}{aayushja@andrew.cmu.edu}}\par\vspace{10pt}
+
+\textbf{\href{https://www.unibocconi.it/en/faculty/giulio-malavolta}{Giulio Malavolta}}\par
+{\small\color{Secondary}
+Associate Professor, Department of Computing Sciences\par
+Bocconi University\par}
+{\small\href{mailto:giulio.malavolta@unibocconi.it}{giulio.malavolta@unibocconi.it}}\par\vspace{10pt}
+
+\textbf{\href{https://cris.technion.ac.il/en/persons/yuval-ishai/}{Yuval Ishai}}\par
+{\small\color{Secondary}
+Professor, Taub Faculty of Computer Science\par
+Technion -- Israel Institute of Technology\par}
+{\small\href{mailto:yuvali@cs.technion.ac.il}{yuvali@cs.technion.ac.il}}\par
 
 \end{document}
